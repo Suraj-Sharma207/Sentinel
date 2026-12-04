@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# Environment & secrets
+.env
+.env.*
+server/.env
+!.env.example
+
+# Raw and processed datasets (raw feeds are downloaded manually or via CLI)
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+
+# Node / client (Phase 3)
+node_modules/
+client/node_modules/
+client/dist/
+
+# Model staging & version archives
+models/candidates/
+models/versions/
+
+# Logs & local SQLite databases
+*.log
+*.db
+*.sqlite
+*.sqlite3
+
+# Local editor files, internal notes & release archives
+*.code-workspace
+WORK_REPORT.md
+*.zip

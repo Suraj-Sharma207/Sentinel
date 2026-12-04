@@ -1,0 +1,1 @@
+"""FishDetect server package."""

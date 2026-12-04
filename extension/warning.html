@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sentinel — Security Warning</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="page-wrap">
+      <section class="card" aria-labelledby="warning-heading">
+        <header class="card-header card-header--danger">
+          <div class="brand-row">
+            <div class="brand-icon" aria-hidden="true">
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                <line x1="12" y1="8" x2="12" y2="12" />
+                <line x1="12" y1="16" x2="12.01" y2="16" />
+              </svg>
+            </div>
+            <div>
+              <h1 id="warning-heading" class="title-lg" style="color: #ffffff;">
+                Dangerous Link Blocked
+              </h1>
+              <p class="subtitle" style="color: rgba(255, 255, 255, 0.92);">
+                Sentinel stopped this page to protect your company account.
+              </p>
+            </div>
+          </div>
+          <span id="warning-badge" class="pill pill--danger-light">Phishing Detected</span>
+        </header>
+
+        <div class="card-body">
+          <div class="url-box">
+            <div class="url-label">Blocked Web Address</div>
+            <div id="blocked-url" class="url-mono url-mono--scrollable">Loading blocked URL...</div>
+            <div class="domain-row">
+              <span class="domain-label">Blocked domain:</span>
+              <span id="blocked-domain" class="domain-chip">unknown</span>
+            </div>
+          </div>
+
+          <div class="reasons-box">
+            <div class="reasons-title">Why this link was flagged</div>
+            <p id="policy-reason" class="reasons-summary hidden"></p>
+            <ul id="reasons-list" class="reasons-list">
+              <li>This link matched indicators commonly seen on phishing pages.</li>
+            </ul>
+          </div>
+
+          <div class="actions-row">
+            <button id="btn-back" type="button" class="btn btn-primary">
+              Back to Safety
+            </button>
+            <button id="btn-toggle-report" type="button" class="btn btn-secondary">
+              Report a False Positive
+            </button>
+          </div>
+
+          <div id="report-drawer" class="report-drawer hidden">
+            <p id="reporter-display" class="report-sender">Submitting anonymously</p>
+            <form id="report-form" class="field-group" style="gap: 10px;" novalidate>
+              <input
+                id="report-note"
+                class="input"
+                type="text"
+                maxlength="240"
+                placeholder="Optional note: Why do you believe this site is safe?"
+              />
+              <div id="report-feedback" class="banner hidden" role="status" aria-live="polite"></div>
+              <div class="actions-row">
+                <button id="btn-submit-report" type="submit" class="btn btn-primary btn-sm">
+                  Submit Report
+                </button>
+                <button id="btn-cancel-report" type="button" class="btn btn-secondary btn-sm">
+                  Cancel
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <div id="advanced-options-wrap" class="warning-disclosure-wrap hidden">
+        <button
+          id="btn-advanced-toggle"
+          type="button"
+          class="disclosure-link"
+          aria-expanded="false"
+        >
+          Show advanced options
+        </button>
+        <button id="btn-proceed" type="button" class="proceed-unsafe-link hidden">
+          Proceed anyway (unsafe)
+        </button>
+      </div>
+
+      <p class="warning-footer">Sentinel · Powered by Cehpoint</p>
+    </main>
+
+    <script src="typography.js"></script>
+    <script src="warning.js"></script>
+  </body>
+</html>
