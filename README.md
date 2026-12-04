@@ -184,21 +184,41 @@ Update `.env`:
 - **ML Phishing Detection Test:**
   1. Visit `http://paypa1-secure-verification.xyz/webapps/mpp/signin` (ensure it is not on your Allow/Block lists).
   2. Sentinel blocks navigation with **Phishing Detected**, plain-English SHAP reasons, **Report a False Positive**, and a collapsed **Show advanced options** link (`Proceed anyway (unsafe)` for a 15-second single-URL bypass).
+- **Direct API Test (`POST /api/check` via `curl`):**
+  Test any arbitrary new URL directly from your terminal using `EXTENSION_API_KEY` from `.env` (default `.env.example` key shown below) to receive the verdict, confidence score, and plain-English SHAP reasons:
+  ```bash
+  # Linux/macOS:
+  curl -s -X POST http://127.0.0.1:8000/api/check \
+    -H "Content-Type: application/json" \
+    -H "X-API-Key: replace-with-random-extension-api-key" \
+    -d '{"url": "http://paypa1-secure-verification.xyz/webapps/mpp/signin", "user_id": "reviewer@company.com"}'
+
+  # Windows PowerShell (uses curl.exe):
+  curl.exe -s -X POST http://127.0.0.1:8000/api/check -H "Content-Type: application/json" -H "X-API-Key: replace-with-random-extension-api-key" -d "{\"url\": \"http://paypa1-secure-verification.xyz/webapps/mpp/signin\", \"user_id\": \"reviewer@company.com\"}"
+  ```
 
 ### 3. Inspect Verdict History & Approve Staff Reports
 - Open **Verdict History** to filter checks by verdict (`Safe` / `Phishing`), source (`ML Model`, `Allow List`, `Block List`, `Cache`), or URL/domain/user search, and expand any row to view plain-English detection reasons.
 - Open **Staff Reports** to review employee false-positive submissions and click **Approve & Allow** (promotes the domain onto the Allow List and marks the report resolved) or **Dismiss**.
 
 ### 4. Retrain & Activate a New Model Version
-- In **Models & Metrics**, once resolved reports or URL-scoped rules provide new verified feedback, click **Retrain Model** (or run the CLI below) to train a gated candidate model, compare metrics side by side, and click **Activate**:
+- In **Models & Metrics**, once resolved reports or URL-scoped rules provide new verified feedback, click **Retrain Model** (or run the CLI below) to train a gated candidate model, compare metrics side by side, and click **Activate**.
+- **Offline End-to-End Training & Evaluation (`data/sample/`):**
+  ```bash
+  # Linux/macOS:
+  PYTHONPATH=server python -m ml_pipeline.retrain --sample --dry-run
 
-```bash
-# Linux/macOS:
-PYTHONPATH=server python -m ml_pipeline.retrain --fetch-feeds --include-resolved-reports
+  # Windows PowerShell:
+  $env:PYTHONPATH="server"; python -m ml_pipeline.retrain --sample --dry-run
+  ```
+- **Live Feed + Staff Feedback Retraining:**
+  ```bash
+  # Linux/macOS:
+  PYTHONPATH=server python -m ml_pipeline.retrain --fetch-feeds --include-resolved-reports
 
-# Windows PowerShell:
-$env:PYTHONPATH="server"; python -m ml_pipeline.retrain --fetch-feeds --include-resolved-reports
-```
+  # Windows PowerShell:
+  $env:PYTHONPATH="server"; python -m ml_pipeline.retrain --fetch-feeds --include-resolved-reports
+  ```
 
 Useful CLI flags: `--dry-run`, `--sample`, `--min-f1 0.92`, `--yes`.
 
