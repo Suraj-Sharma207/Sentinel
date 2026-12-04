@@ -205,18 +205,24 @@ Update `.env`:
 - In **Models & Metrics**, once resolved reports or URL-scoped rules provide new verified feedback, click **Retrain Model** (or run the CLI below) to train a gated candidate model, compare metrics side by side, and click **Activate**.
 - **Offline End-to-End Training & Evaluation (`data/sample/`):**
   ```bash
-  # Linux/macOS:
+  # Option A — Docker Compose (Linux/macOS/Windows):
+  docker compose exec -e PYTHONPATH=server api python -m ml_pipeline.retrain --sample --dry-run
+
+  # Option B — Local Python venv (Linux/macOS):
   PYTHONPATH=server python -m ml_pipeline.retrain --sample --dry-run
 
-  # Windows PowerShell:
+  # Option B — Local Python venv (Windows PowerShell):
   $env:PYTHONPATH="server"; python -m ml_pipeline.retrain --sample --dry-run
   ```
 - **Live Feed + Staff Feedback Retraining:**
   ```bash
-  # Linux/macOS:
+  # Option A — Docker Compose (Linux/macOS/Windows):
+  docker compose exec -e PYTHONPATH=server api python -m ml_pipeline.retrain --fetch-feeds --include-resolved-reports
+
+  # Option B — Local Python venv (Linux/macOS):
   PYTHONPATH=server python -m ml_pipeline.retrain --fetch-feeds --include-resolved-reports
 
-  # Windows PowerShell:
+  # Option B — Local Python venv (Windows PowerShell):
   $env:PYTHONPATH="server"; python -m ml_pipeline.retrain --fetch-feeds --include-resolved-reports
   ```
 
