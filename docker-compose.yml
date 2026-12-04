@@ -20,6 +20,7 @@ services:
     build:
       context: .
       dockerfile: server/Dockerfile
+      network: host
     restart: unless-stopped
     env_file:
       - .env
@@ -40,6 +41,7 @@ services:
     build:
       context: .
       dockerfile: client/Dockerfile
+      network: host
     restart: unless-stopped
     ports:
       - "3000:80"
